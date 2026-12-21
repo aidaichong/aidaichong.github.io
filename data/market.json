@@ -1,0 +1,1214 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T08:31:44.961Z",
+  "currency": "CNY",
+  "vendorCount": 153,
+  "offerCount": 1668,
+  "products": [
+    {
+      "productKey": "chatgpt",
+      "vendorCount": 148,
+      "offerCount": 1086,
+      "plans": [
+        {
+          "planId": "3",
+          "planKey": "go-monthly",
+          "planName": "ChatGPT Go",
+          "usPriceCny": 53.68,
+          "vendorCount": 65,
+          "offerCount": 105,
+          "minCny": 27.76,
+          "p25Cny": 31.32,
+          "medianCny": 34.95,
+          "p75Cny": 38.12,
+          "maxCny": 61.68,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 41,
+              "offerCount": 56,
+              "minCny": 27.76,
+              "p25Cny": 31.32,
+              "medianCny": 33.24,
+              "p75Cny": 35.97,
+              "maxCny": 61.68
+            },
+            {
+              "code": "EG",
+              "name": "埃及",
+              "vendorCount": 22,
+              "offerCount": 23,
+              "minCny": 27.89,
+              "p25Cny": 31.81,
+              "medianCny": 36.61,
+              "p75Cny": 38.92,
+              "maxCny": 45.23
+            },
+            {
+              "code": "IN",
+              "name": "印度",
+              "vendorCount": 9,
+              "offerCount": 9,
+              "minCny": 33.92,
+              "p25Cny": 36.3,
+              "medianCny": 37.32,
+              "p75Cny": 41.25,
+              "maxCny": 42.41
+            },
+            {
+              "code": "PH",
+              "name": "菲律宾",
+              "vendorCount": 17,
+              "offerCount": 17,
+              "minCny": 34.95,
+              "p25Cny": 42.8,
+              "medianCny": 44,
+              "p75Cny": 45.23,
+              "maxCny": 51.4
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 52,
+              "offerCount": 79,
+              "minCny": 27.76,
+              "p25Cny": 31.41,
+              "medianCny": 34.95,
+              "p75Cny": 38.54,
+              "maxCny": 61.68
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 23,
+              "offerCount": 26,
+              "minCny": 27.85,
+              "p25Cny": 31.44,
+              "medianCny": 33.62,
+              "p75Cny": 36.3,
+              "maxCny": 42.41
+            }
+          ]
+        },
+        {
+          "planId": "4",
+          "planKey": "plus-monthly",
+          "planName": "ChatGPT Plus",
+          "usPriceCny": 134.2,
+          "vendorCount": 138,
+          "offerCount": 361,
+          "minCny": 108.9,
+          "p25Cny": 112.24,
+          "medianCny": 118.48,
+          "p75Cny": 123.36,
+          "maxCny": 1326.12,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 83,
+              "offerCount": 152,
+              "minCny": 108.9,
+              "p25Cny": 112.46,
+              "medianCny": 118.22,
+              "p75Cny": 128.38,
+              "maxCny": 160
+            },
+            {
+              "code": "CL",
+              "name": "智利",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 137.75,
+              "p25Cny": 137.75,
+              "medianCny": 137.75,
+              "p75Cny": 137.75,
+              "maxCny": 137.75
+            },
+            {
+              "code": "EG",
+              "name": "埃及",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 118.22,
+              "p25Cny": 119.76,
+              "medianCny": 121.3,
+              "p75Cny": 128.5,
+              "maxCny": 135.7
+            },
+            {
+              "code": "GB",
+              "name": "英国",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 169.62,
+              "p25Cny": 169.62,
+              "medianCny": 169.62,
+              "p75Cny": 169.62,
+              "maxCny": 169.62
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 128.5,
+              "p25Cny": 134.16,
+              "medianCny": 139.81,
+              "p75Cny": 146.49,
+              "maxCny": 153.17
+            },
+            {
+              "code": "PH",
+              "name": "菲律宾",
+              "vendorCount": 92,
+              "offerCount": 143,
+              "minCny": 108.91,
+              "p25Cny": 113.34,
+              "medianCny": 119.44,
+              "p75Cny": 124.54,
+              "maxCny": 142.89
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 40,
+              "offerCount": 58,
+              "minCny": 131.58,
+              "p25Cny": 137.96,
+              "medianCny": 140.88,
+              "p75Cny": 149.38,
+              "maxCny": 1326.12
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 104,
+              "offerCount": 227,
+              "minCny": 108.9,
+              "p25Cny": 112.95,
+              "medianCny": 118.48,
+              "p75Cny": 123.59,
+              "maxCny": 1326.12
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 79,
+              "offerCount": 128,
+              "minCny": 109.07,
+              "p25Cny": 115.14,
+              "medianCny": 120.79,
+              "p75Cny": 128.45,
+              "maxCny": 160.13
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 6,
+              "offerCount": 6,
+              "minCny": 132.61,
+              "p25Cny": 148.1,
+              "medianCny": 151.53,
+              "p75Cny": 154,
+              "maxCny": 175
+            }
+          ]
+        },
+        {
+          "planId": "20",
+          "planKey": "pro-100",
+          "planName": "ChatGPT Pro 100",
+          "usPriceCny": 671.03,
+          "vendorCount": 113,
+          "offerCount": 248,
+          "minCny": 600.35,
+          "p25Cny": 627.08,
+          "medianCny": 647.64,
+          "p75Cny": 677.45,
+          "maxCny": 787.5,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 71,
+              "offerCount": 106,
+              "minCny": 600.35,
+              "p25Cny": 636.87,
+              "medianCny": 660.39,
+              "p75Cny": 682.08,
+              "maxCny": 725.36
+            },
+            {
+              "code": "CL",
+              "name": "智利",
+              "vendorCount": 36,
+              "offerCount": 43,
+              "minCny": 608.57,
+              "p25Cny": 625.74,
+              "medianCny": 639.83,
+              "p75Cny": 657.92,
+              "maxCny": 737.25
+            },
+            {
+              "code": "EG",
+              "name": "埃及",
+              "vendorCount": 10,
+              "offerCount": 10,
+              "minCny": 621.68,
+              "p25Cny": 637.36,
+              "medianCny": 645.75,
+              "p75Cny": 657.25,
+              "maxCny": 775
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 2,
+              "offerCount": 2,
+              "minCny": 699.04,
+              "p25Cny": 701.61,
+              "medianCny": 704.18,
+              "p75Cny": 706.75,
+              "maxCny": 709.32
+            },
+            {
+              "code": "PH",
+              "name": "菲律宾",
+              "vendorCount": 17,
+              "offerCount": 18,
+              "minCny": 652.78,
+              "p25Cny": 663.06,
+              "medianCny": 693,
+              "p75Cny": 704,
+              "maxCny": 816
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 49,
+              "offerCount": 69,
+              "minCny": 621.94,
+              "p25Cny": 647.64,
+              "medianCny": 671,
+              "p75Cny": 696.98,
+              "maxCny": 787.5
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 70,
+              "offerCount": 120,
+              "minCny": 606.31,
+              "p25Cny": 627.34,
+              "medianCny": 653.21,
+              "p75Cny": 680.02,
+              "maxCny": 787.5
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 68,
+              "offerCount": 120,
+              "minCny": 600.35,
+              "p25Cny": 637.31,
+              "medianCny": 648.78,
+              "p75Cny": 683.61,
+              "maxCny": 816
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 7,
+              "offerCount": 8,
+              "minCny": 601.24,
+              "p25Cny": 629.14,
+              "medianCny": 647.64,
+              "p75Cny": 681.23,
+              "maxCny": 735.02
+            }
+          ]
+        },
+        {
+          "planId": "21",
+          "planKey": "pro-200",
+          "planName": "ChatGPT Pro 200",
+          "usPriceCny": 1342.07,
+          "vendorCount": 104,
+          "offerCount": 222,
+          "minCny": 997.16,
+          "p25Cny": 1045.33,
+          "medianCny": 1089.68,
+          "p75Cny": 1142.62,
+          "maxCny": 1542,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 53,
+              "offerCount": 71,
+              "minCny": 997.16,
+              "p25Cny": 1067,
+              "medianCny": 1111.47,
+              "p75Cny": 1161.64,
+              "maxCny": 1496
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 1254.16,
+              "p25Cny": 1269.58,
+              "medianCny": 1285,
+              "p75Cny": 1336.4,
+              "maxCny": 1387.8
+            },
+            {
+              "code": "PH",
+              "name": "菲律宾",
+              "vendorCount": 68,
+              "offerCount": 98,
+              "minCny": 1006.93,
+              "p25Cny": 1040.06,
+              "medianCny": 1089.34,
+              "p75Cny": 1129.77,
+              "maxCny": 1380
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 36,
+              "offerCount": 50,
+              "minCny": 1285,
+              "p25Cny": 1323.55,
+              "medianCny": 1375.55,
+              "p75Cny": 1414.63,
+              "maxCny": 1562.5
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 66,
+              "offerCount": 113,
+              "minCny": 997.16,
+              "p25Cny": 1048.56,
+              "medianCny": 1090.19,
+              "p75Cny": 1139.28,
+              "maxCny": 1542
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 53,
+              "offerCount": 85,
+              "minCny": 1007.44,
+              "p25Cny": 1058.84,
+              "medianCny": 1100,
+              "p75Cny": 1213.04,
+              "maxCny": 1414.63
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 21,
+              "offerCount": 24,
+              "minCny": 1028,
+              "p25Cny": 1200,
+              "medianCny": 1350,
+              "p75Cny": 1376.49,
+              "maxCny": 1562.5
+            }
+          ]
+        },
+        {
+          "planId": "22",
+          "planKey": "pro-500",
+          "planName": "ChatGPT Pro 500",
+          "usPriceCny": 3355.17,
+          "vendorCount": 78,
+          "offerCount": 150,
+          "minCny": 2981.2,
+          "p25Cny": 3099.27,
+          "medianCny": 3197.91,
+          "p75Cny": 3297.4,
+          "maxCny": 3862.5,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 52,
+              "offerCount": 78,
+              "minCny": 3001.76,
+              "p25Cny": 3120.24,
+              "medianCny": 3242,
+              "p75Cny": 3392.4,
+              "maxCny": 4125
+            },
+            {
+              "code": "CL",
+              "name": "智利",
+              "vendorCount": 23,
+              "offerCount": 25,
+              "minCny": 2981.2,
+              "p25Cny": 3025.92,
+              "medianCny": 3186.8,
+              "p75Cny": 3227.92,
+              "maxCny": 3712.5
+            },
+            {
+              "code": "EG",
+              "name": "埃及",
+              "vendorCount": 8,
+              "offerCount": 8,
+              "minCny": 3104.56,
+              "p25Cny": 3179.09,
+              "medianCny": 3244.27,
+              "p75Cny": 3322,
+              "maxCny": 3415.02
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 3392.4,
+              "p25Cny": 3392.4,
+              "medianCny": 3392.4,
+              "p75Cny": 3392.4,
+              "maxCny": 3392.4
+            },
+            {
+              "code": "PH",
+              "name": "菲律宾",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 3227.92,
+              "p25Cny": 3258.76,
+              "medianCny": 3289.6,
+              "p75Cny": 3315.3,
+              "maxCny": 3341
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 25,
+              "offerCount": 35,
+              "minCny": 3176.52,
+              "p25Cny": 3254.97,
+              "medianCny": 3392.4,
+              "p75Cny": 3495.2,
+              "maxCny": 3862.5
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 52,
+              "offerCount": 81,
+              "minCny": 2981.2,
+              "p25Cny": 3123.5,
+              "medianCny": 3221,
+              "p75Cny": 3355,
+              "maxCny": 4125
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 36,
+              "offerCount": 50,
+              "minCny": 3012.04,
+              "p25Cny": 3094.13,
+              "medianCny": 3221.24,
+              "p75Cny": 3322,
+              "maxCny": 3960
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 15,
+              "offerCount": 19,
+              "minCny": 3084,
+              "p25Cny": 3239.8,
+              "medianCny": 3399,
+              "p75Cny": 3630,
+              "maxCny": 3731.64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productKey": "claude",
+      "vendorCount": 54,
+      "offerCount": 159,
+      "plans": [
+        {
+          "planId": "6",
+          "planKey": "max-20x-monthly",
+          "planName": "Claude Max 20x",
+          "usPriceCny": 1342.07,
+          "vendorCount": 26,
+          "offerCount": 39,
+          "minCny": 1490.6,
+          "p25Cny": 1572.07,
+          "medianCny": 1597.5,
+          "p75Cny": 1744.52,
+          "maxCny": 1884,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 26,
+              "offerCount": 38,
+              "minCny": 1490.6,
+              "p25Cny": 1572.07,
+              "medianCny": 1597.5,
+              "p75Cny": 1744.52,
+              "maxCny": 1884
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 2498.04,
+              "p25Cny": 2498.04,
+              "medianCny": 2498.04,
+              "p75Cny": 2498.04,
+              "maxCny": 2498.04
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 18,
+              "offerCount": 23,
+              "minCny": 1490.6,
+              "p25Cny": 1572.07,
+              "medianCny": 1594.2,
+              "p75Cny": 1639.66,
+              "maxCny": 1884
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 12,
+              "offerCount": 16,
+              "minCny": 1539.94,
+              "p25Cny": 1697.23,
+              "medianCny": 1843.2,
+              "p75Cny": 1941.94,
+              "maxCny": 2222.48
+            }
+          ]
+        },
+        {
+          "planId": "7",
+          "planKey": "max-5x-monthly",
+          "planName": "Claude Max 5x",
+          "usPriceCny": 671.03,
+          "vendorCount": 44,
+          "offerCount": 70,
+          "minCny": 740.16,
+          "p25Cny": 791.89,
+          "medianCny": 814.18,
+          "p75Cny": 901.16,
+          "maxCny": 1017.72,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 44,
+              "offerCount": 66,
+              "minCny": 740.16,
+              "p25Cny": 791.89,
+              "medianCny": 814.18,
+              "p75Cny": 901.16,
+              "maxCny": 1017.72
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 3,
+              "offerCount": 4,
+              "minCny": 869,
+              "p25Cny": 901.47,
+              "medianCny": 933.94,
+              "p75Cny": 960.72,
+              "maxCny": 987.5
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 24,
+              "offerCount": 25,
+              "minCny": 740.16,
+              "p25Cny": 768.43,
+              "medianCny": 794.35,
+              "p75Cny": 814.18,
+              "maxCny": 900
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 869,
+              "p25Cny": 901.47,
+              "medianCny": 933.94,
+              "p75Cny": 960.72,
+              "maxCny": 987.5
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 29,
+              "offerCount": 42,
+              "minCny": 788.84,
+              "p25Cny": 851.65,
+              "medianCny": 949.87,
+              "p75Cny": 968,
+              "maxCny": 1439.2
+            }
+          ]
+        },
+        {
+          "planId": "8",
+          "planKey": "pro-monthly",
+          "planName": "Claude Pro",
+          "usPriceCny": 134.21,
+          "vendorCount": 40,
+          "offerCount": 50,
+          "minCny": 138.76,
+          "p25Cny": 153.47,
+          "medianCny": 157.8,
+          "p75Cny": 163.14,
+          "maxCny": 240,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 39,
+              "offerCount": 48,
+              "minCny": 138.76,
+              "p25Cny": 153.87,
+              "medianCny": 159.34,
+              "p75Cny": 164.27,
+              "maxCny": 240
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 2,
+              "offerCount": 2,
+              "minCny": 150.09,
+              "p25Cny": 170.39,
+              "medianCny": 190.7,
+              "p75Cny": 211,
+              "maxCny": 231.3
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 31,
+              "offerCount": 35,
+              "minCny": 138.76,
+              "p25Cny": 156.2,
+              "medianCny": 160.57,
+              "p75Cny": 161.29,
+              "maxCny": 182.47
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 231.3,
+              "p25Cny": 231.3,
+              "medianCny": 231.3,
+              "p75Cny": 231.3,
+              "maxCny": 231.3
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 10,
+              "offerCount": 14,
+              "minCny": 139.81,
+              "p25Cny": 146.61,
+              "medianCny": 151.81,
+              "p75Cny": 178.34,
+              "maxCny": 282.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productKey": "gemini",
+      "vendorCount": 88,
+      "offerCount": 313,
+      "plans": [
+        {
+          "planId": "9",
+          "planKey": "ai-ultra",
+          "planName": "Google AI Ultra 200",
+          "usPriceCny": 1342,
+          "vendorCount": 54,
+          "offerCount": 74,
+          "minCny": 1130.8,
+          "p25Cny": 1367.24,
+          "medianCny": 1424.5,
+          "p75Cny": 1490.6,
+          "maxCny": 1696.2,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 50,
+              "offerCount": 70,
+              "minCny": 1130.8,
+              "p25Cny": 1363.39,
+              "medianCny": 1424.5,
+              "p75Cny": 1490.91,
+              "maxCny": 1696.2
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 1439.2,
+              "p25Cny": 1439.2,
+              "medianCny": 1439.2,
+              "p75Cny": 1439.2,
+              "maxCny": 1439.2
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 1418.64,
+              "p25Cny": 1428.92,
+              "medianCny": 1439.2,
+              "p75Cny": 1444.34,
+              "maxCny": 1449.48
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "account_password",
+              "vendorCount": 2,
+              "offerCount": 2,
+              "minCny": 1439.2,
+              "p25Cny": 1439.2,
+              "medianCny": 1439.2,
+              "p75Cny": 1439.2,
+              "maxCny": 1439.2
+            },
+            {
+              "mode": "redeem_code",
+              "vendorCount": 37,
+              "offerCount": 43,
+              "minCny": 1130.8,
+              "p25Cny": 1351.82,
+              "medianCny": 1398.08,
+              "p75Cny": 1437.76,
+              "maxCny": 1597.51
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 2,
+              "offerCount": 4,
+              "minCny": 1418.64,
+              "p25Cny": 1444.34,
+              "medianCny": 1470.04,
+              "p75Cny": 1495.74,
+              "maxCny": 1521.44
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 22,
+              "offerCount": 25,
+              "minCny": 1367.24,
+              "p25Cny": 1490.6,
+              "medianCny": 1554.85,
+              "p75Cny": 1650,
+              "maxCny": 1696.2
+            }
+          ]
+        },
+        {
+          "planId": "10",
+          "planKey": "ai-pro",
+          "planName": "Google AI Pro",
+          "usPriceCny": 134.14,
+          "vendorCount": 78,
+          "offerCount": 139,
+          "minCny": 87,
+          "p25Cny": 108.56,
+          "medianCny": 119.13,
+          "p75Cny": 131.39,
+          "maxCny": 165,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 75,
+              "offerCount": 132,
+              "minCny": 97.66,
+              "p25Cny": 108.56,
+              "medianCny": 119,
+              "p75Cny": 129.65,
+              "maxCny": 160.63
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 87,
+              "p25Cny": 110.32,
+              "medianCny": 133.64,
+              "p75Cny": 141.87,
+              "maxCny": 150.09
+            },
+            {
+              "code": "PH",
+              "name": "菲律宾",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 129.53,
+              "p25Cny": 129.53,
+              "medianCny": 129.53,
+              "p75Cny": 129.53,
+              "maxCny": 129.53
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 149.06,
+              "p25Cny": 149.58,
+              "medianCny": 150.09,
+              "p75Cny": 157.55,
+              "maxCny": 165
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "account_password",
+              "vendorCount": 5,
+              "offerCount": 5,
+              "minCny": 153.17,
+              "p25Cny": 154.2,
+              "medianCny": 159.5,
+              "p75Cny": 159.5,
+              "maxCny": 181.25
+            },
+            {
+              "mode": "redeem_code",
+              "vendorCount": 70,
+              "offerCount": 118,
+              "minCny": 97.66,
+              "p25Cny": 108.56,
+              "medianCny": 118.22,
+              "p75Cny": 123.36,
+              "maxCny": 154.2
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 7,
+              "offerCount": 8,
+              "minCny": 138.78,
+              "p25Cny": 138.78,
+              "medianCny": 153.79,
+              "p75Cny": 158.32,
+              "maxCny": 162.5
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 8,
+              "offerCount": 8,
+              "minCny": 87,
+              "p25Cny": 126.29,
+              "medianCny": 136.21,
+              "p75Cny": 160.76,
+              "maxCny": 179.9
+            }
+          ]
+        },
+        {
+          "planId": "42",
+          "planKey": "web-v1-ai-ultra-100",
+          "planName": "Google AI Ultra 100",
+          "usPriceCny": 670.97,
+          "vendorCount": 64,
+          "offerCount": 100,
+          "minCny": 493.44,
+          "p25Cny": 655.09,
+          "medianCny": 682.1,
+          "p75Cny": 708.75,
+          "maxCny": 873.8,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 61,
+              "offerCount": 97,
+              "minCny": 493.44,
+              "p25Cny": 652.78,
+              "medianCny": 682,
+              "p75Cny": 704.18,
+              "maxCny": 873.8
+            },
+            {
+              "code": "JP",
+              "name": "日本",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 668.2,
+              "p25Cny": 668.2,
+              "medianCny": 668.2,
+              "p75Cny": 668.2,
+              "maxCny": 668.2
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 2,
+              "offerCount": 2,
+              "minCny": 718.57,
+              "p25Cny": 733.93,
+              "medianCny": 749.29,
+              "p75Cny": 764.64,
+              "maxCny": 780
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "account_password",
+              "vendorCount": 2,
+              "offerCount": 2,
+              "minCny": 668.2,
+              "p25Cny": 675.91,
+              "medianCny": 683.62,
+              "p75Cny": 691.33,
+              "maxCny": 699.04
+            },
+            {
+              "mode": "redeem_code",
+              "vendorCount": 52,
+              "offerCount": 71,
+              "minCny": 493.44,
+              "p25Cny": 652.11,
+              "medianCny": 678.48,
+              "p75Cny": 701.1,
+              "maxCny": 783.85
+            },
+            {
+              "mode": "session_token",
+              "vendorCount": 1,
+              "offerCount": 1,
+              "minCny": 699.04,
+              "p25Cny": 699.04,
+              "medianCny": 699.04,
+              "p75Cny": 699.04,
+              "maxCny": 699.04
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 21,
+              "offerCount": 26,
+              "minCny": 493.44,
+              "p25Cny": 740.16,
+              "medianCny": 780,
+              "p75Cny": 825,
+              "maxCny": 873.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productKey": "grok-x",
+      "vendorCount": 49,
+      "offerCount": 110,
+      "plans": [
+        {
+          "planId": "24",
+          "planKey": "premium",
+          "planName": "Grok Premium",
+          "usPriceCny": 201.41,
+          "vendorCount": 39,
+          "offerCount": 46,
+          "minCny": 205.6,
+          "p25Cny": 218.53,
+          "medianCny": 226.16,
+          "p75Cny": 242.33,
+          "maxCny": 263.43,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 11,
+              "offerCount": 11,
+              "minCny": 205.6,
+              "p25Cny": 237.82,
+              "medianCny": 246.72,
+              "p75Cny": 260.08,
+              "maxCny": 287.5
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 33,
+              "offerCount": 35,
+              "minCny": 205.6,
+              "p25Cny": 217.06,
+              "medianCny": 226.16,
+              "p75Cny": 232.33,
+              "maxCny": 263.43
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 37,
+              "offerCount": 43,
+              "minCny": 205.6,
+              "p25Cny": 217.06,
+              "medianCny": 226.16,
+              "p75Cny": 236.44,
+              "maxCny": 263.43
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 3,
+              "offerCount": 3,
+              "minCny": 226.16,
+              "p25Cny": 236.44,
+              "medianCny": 246.72,
+              "p75Cny": 246.72,
+              "maxCny": 246.72
+            }
+          ]
+        },
+        {
+          "planId": "25",
+          "planKey": "super",
+          "planName": "Grok Super",
+          "usPriceCny": 872.69,
+          "vendorCount": 37,
+          "offerCount": 41,
+          "minCny": 678.48,
+          "p25Cny": 729.88,
+          "medianCny": 771,
+          "p75Cny": 822.4,
+          "maxCny": 900,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 20,
+              "offerCount": 20,
+              "minCny": 678.48,
+              "p25Cny": 810.05,
+              "medianCny": 825,
+              "p75Cny": 848.1,
+              "maxCny": 900
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 21,
+              "offerCount": 21,
+              "minCny": 678.48,
+              "p25Cny": 705.62,
+              "medianCny": 729.88,
+              "p75Cny": 746.33,
+              "maxCny": 792
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 34,
+              "offerCount": 37,
+              "minCny": 678.48,
+              "p25Cny": 726.97,
+              "medianCny": 775.5,
+              "p75Cny": 825,
+              "maxCny": 900
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 4,
+              "offerCount": 4,
+              "minCny": 740.16,
+              "p25Cny": 747.54,
+              "medianCny": 785.17,
+              "p75Cny": 820.86,
+              "maxCny": 822.4
+            }
+          ]
+        },
+        {
+          "planId": "26",
+          "planKey": "ultra",
+          "planName": "Grok Ultra",
+          "usPriceCny": 1745.45,
+          "vendorCount": 22,
+          "offerCount": 23,
+          "minCny": 1050,
+          "p25Cny": 1551.5,
+          "medianCny": 1616.53,
+          "p75Cny": 1650,
+          "maxCny": 1844.23,
+          "regions": [
+            {
+              "code": "",
+              "name": "未标注",
+              "vendorCount": 21,
+              "offerCount": 21,
+              "minCny": 1305.56,
+              "p25Cny": 1580.55,
+              "medianCny": 1650,
+              "p75Cny": 1696.2,
+              "maxCny": 1844.23
+            },
+            {
+              "code": "US",
+              "name": "美国",
+              "vendorCount": 2,
+              "offerCount": 2,
+              "minCny": 1050,
+              "p25Cny": 1147.3,
+              "medianCny": 1244.6,
+              "p75Cny": 1341.9,
+              "maxCny": 1439.2
+            }
+          ],
+          "fulfillments": [
+            {
+              "mode": "redeem_code",
+              "vendorCount": 19,
+              "offerCount": 19,
+              "minCny": 1305.56,
+              "p25Cny": 1580.28,
+              "medianCny": 1650,
+              "p75Cny": 1696.2,
+              "maxCny": 1844.23
+            },
+            {
+              "mode": "unknown",
+              "vendorCount": 4,
+              "offerCount": 4,
+              "minCny": 1050,
+              "p25Cny": 1341.9,
+              "medianCny": 1516.3,
+              "p75Cny": 1593.4,
+              "maxCny": 1593.4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
