@@ -1,8 +1,12 @@
 import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
-import { dayOf, idOf, listPlans, origin, products, updateHistory, validateMarket } from './market.mjs';
+import { dayOf, idOf, keyOf, listPlans, origin, products, updateHistory, validateMarket } from './market.mjs';
 import { article, detail, historyPage, home, layout, productPage } from './views.mjs';
+
+import { displayName, loadOfficial } from './official.mjs';
+import { explorePages, guideLinks } from './explore.mjs';
+import { writeDiscovery } from './seo.mjs';
 
 const guides = [
   [
@@ -44,8 +48,16 @@ const methodology = [
     '差额比例 =（商家中位价 ÷ 同档美区官方月价 − 1）× 100%。美区价为可用官方渠道的最低月价折算值，不是所有地区的结算价。无可比官方价时不计算。',
   ],
   [
+    '官方标价能直接作为购买价格吗？',
+    '不能。按同一月付档位和地区代码，取 <a href="https://aiplanmap.github.io/">AIPlanMap</a> 人民币快照中官网或 App Store 较低的标价，沿用来源的汇率和税费说明。美国渠道也按此计算；标价日期与代充快照可能不同。若没有匹配或官方快照超过 3 个自然日，则只保留行情自带的美区参考价。不会用年付折算或其他套餐的汇率补价。',
+  ],
+  [
+    '同地区差额代表什么？',
+    '将商家标注地区的代充中位价减去当地的官方参考月价。没有地区标注就不计算。开通渠道、税费、付款资格、首月优惠与续费条件可能不同，差额不是商家利润，低于标价也不能判定商品真假。',
+  ],
+  [
     '历史走势',
-    '同一天保留最后一份中位价，最多展示最近 90 个自然日。报价表有至少两天记录时，显示近 14 天已有记录的首尾变化及走势；否则显示常见区间。缺少记录的日期不补零，也不推算。',
+    '同一天保留最后一份中位价，最多展示最近 90 个自然日。报价表有至少两天记录时，显示近 14 天已有记录的首尾变化及走势；否则显示常见区间。缺少记录的日期不补零，也不推算。详情页的每日明细只列当日观察到的官方参考价，未开始采集的日期不回填。',
   ],
   [
     '风险与交易',
@@ -53,17 +65,36 @@ const methodology = [
   ],
 ];
 
-export async function build(input, out) {
+export async function build(input, out, catalog = new Map()) {
   const market = validateMarket(input.market);
-  const plans = listPlans(market);
+  const plans = listPlans(market).map((p) => {
+    const official = catalog.get(keyOf(p));
+    return { ...p, official, usPriceCny: official?.us.priceCny ?? p.usPriceCny };
+  });
   const history = updateHistory(market, input.history);
+  history.at(-1).official = Object.fromEntries(
+    plans
+      .filter((p) => p.usPriceCny)
+      .map((p) => [
+        keyOf(p),
+        {
+          us: p.usPriceCny,
+          floor: p.official?.cheapest.priceCny ?? null,
+          code: p.official?.cheapest.code ?? null,
+          date: p.official?.generatedAt ?? null,
+        },
+      ]),
+  );
   const pages = new Map();
+  const titles = new Map();
   function page(path, title, description, content) {
-    pages.set(path, layout(path, title, description, content, market));
+    if (pages.has(path)) throw new Error(`重复页面路径 ${path}`);
+    titles.set(path, title);
+    pages.set(path, layout(path, title, description, content, market, plans));
   }
   page(
     '/',
-    'AI 会员代充价格对比 - ChatGPT、Claude、Gemini、Grok',
+    'AI 会员代充比价与官方价格查询 - ChatGPT、Claude、Gemini、Grok',
     `对比 ${market.vendorCount} 家商家的 ${market.offerCount} 条代充报价，查看会员月付最低价、中位价、常见区间与美区官方价格。`,
     home(market, plans, history),
   );
@@ -81,9 +112,9 @@ export async function build(input, out) {
   for (const plan of plans) {
     page(
       idOf(plan),
-      `${plan.planName} 代充多少钱？月付价格与历史走势`,
-      `${plan.planName} 本人账号代充有 ${plan.vendorCount} 家商家，最低 ¥${plan.minCny.toFixed(2)}，中位价 ¥${plan.medianCny.toFixed(2)}。对比各地区、开通方式与官方价格。`,
-      detail(market, plan, history),
+      `${displayName(plan)} 代充多少钱？月付行情与官方价格对比`,
+      `${displayName(plan)} 本人账号代充有 ${plan.vendorCount} 家商家，最低 ¥${plan.minCny.toFixed(2)}，中位价 ¥${plan.medianCny.toFixed(2)}。对比各地区、开通方式与官方价格。`,
+      detail(market, plan, history, plans),
     );
   }
   page('/history/', 'AI 会员历史价格走势', '各套餐近 90 天代充中位价及每日记录。', historyPage(plans, history));
@@ -91,7 +122,7 @@ export async function build(input, out) {
     '/guides/',
     'AI 会员代充选购指南',
     '如何判断报价，核对订阅条件、账号安全和售后服务。',
-    article('AI 会员代充选购指南', guides),
+    article('AI 会员代充选购指南', guides) + guideLinks(),
   );
   page(
     '/methodology/',
@@ -100,8 +131,17 @@ export async function build(input, out) {
     article('数据说明与风险提示', methodology),
   );
 
+  explorePages(market, plans, history, page);
   await mkdir(join(out, 'assets'), { recursive: true });
-  for (const name of ['mark.svg', 'site.css', 'site.js', ...Object.keys(products).map((key) => `${key}.svg`)]) {
+  for (const name of [
+    'mark.svg',
+    'site.css',
+    'site.js',
+    'explore.css',
+    'decision.css',
+    'decision.js',
+    ...Object.keys(products).map((key) => `${key}.svg`),
+  ]) {
     await copyFile(`assets/${name}`, join(out, 'assets', name));
   }
   for (const [path, html] of pages) {
@@ -109,12 +149,22 @@ export async function build(input, out) {
     await mkdir(folder, { recursive: true });
     await writeFile(join(folder, 'index.html'), html);
   }
-  const urls = [...pages.keys()].map(
-    (p) => `<url><loc>${origin}${p}</loc><lastmod>${dayOf(market.generatedAt)}</lastmod></url>`,
-  );
+  // Keep the historical key for the data feed, but publish just one searchable URL.
+  const ultra = plans.find((p) => keyOf(p) === 'gemini/web-v1-ai-ultra-100');
+  if (ultra) {
+    const legacy = join(out, keyOf(ultra));
+    const path = idOf(ultra);
+    await mkdir(legacy, { recursive: true });
+    await writeFile(
+      join(legacy, 'index.html'),
+      `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Gemini Ultra 100 页面已迁移</title><link rel="canonical" href="${origin}${path}"><meta http-equiv="refresh" content="0;url=${path}"><a href="${path}">前往 Gemini Ultra 100 代充价格</a></html>`,
+    );
+  }
+  await writeDiscovery(out, pages, market);
+  const index = [...titles].map(([path, title]) => `- [${title.replace(/[\[\]\r\n]/g, ' ')}](${origin}${path})`);
   await writeFile(
-    join(out, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`,
+    join(out, 'llms.txt'),
+    `# AI 代充比价\n\n> ${dayOf(market.generatedAt)} 本人账号单月公开报价，非成交价。仅将官方标价用于比较，不代表购买资格。\n\n## 页面\n\n${index.join('\n')}\n`,
   );
   await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   await writeFile(join(out, 'history.json'), JSON.stringify(history));
@@ -128,5 +178,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     : { market: JSON.parse(await readFile('data/market.json', 'utf8')) };
   validateMarket(input.market);
   await rm('dist', { recursive: true, force: true });
-  console.log(`生成 ${await build(input, 'dist')} 页 · ${input.market.generatedAt}`);
+  const catalog = process.argv.includes('--synced') ? await loadOfficial(input.market) : new Map();
+  console.log(`生成 ${await build(input, 'dist', catalog)} 页 · ${input.market.generatedAt}`);
 }

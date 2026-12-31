@@ -104,21 +104,34 @@ test('every page, asset and deep link resolves; only daily aggregate history is 
   t.after(() => rm(out, { recursive: true, force: true }));
   const n = await build({ market }, out);
   const plans = listPlans(market);
-  assert.equal(n, 4 + market.products.length + plans.length);
+  // Five buying pages, seven comparison pairs + index, six regions + index and five guides.
+  assert.equal(n, 4 + market.products.length + plans.length + 25);
   const files = await readdir(out, { recursive: true });
   assert.deepEqual(
     files.filter((f) => f.endsWith('.json')),
     ['history.json'],
   );
-  const pages = files.filter((f) => f.endsWith('.html'));
+  const legacy = 'gemini/web-v1-ai-ultra-100/index.html';
+  const redirect = await readFile(join(out, legacy), 'utf8');
+  assert.match(redirect, /http-equiv="refresh" content="0;url=\/gemini\/ai-ultra-100\/"/);
+  const pages = files.filter((f) => f.endsWith('.html') && f !== legacy);
   assert.equal(pages.length, n);
   const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
+  assert(!sitemap.includes('web-v1-ai-ultra-100'));
+  const titles = new Set();
   for (const file of pages) {
     const path = '/' + file.replace(/index\.html$/, '');
     const html = await readFile(join(out, file), 'utf8');
     assert(html.includes(`rel="canonical" href="${origin}${path}"`));
     assert(sitemap.includes(`<loc>${origin}${path}</loc>`));
     assert.equal(html.match(/<h1[ >]/g)?.length, 1);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert(!titles.has(title), title);
+    titles.add(title);
+    if (path.startsWith('/gemini/')) assert.match(title, /Gemini/);
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+    assert(schemas.length > 0);
+    for (const [, json] of schemas) assert.equal(JSON.parse(json)['@context'], 'https://schema.org');
     assert.doesNotMatch(
       html,
       /Authorization|Bearer |EXPORT_DATA_API_KEY|__recharge-redirect|vendorId|purchaseUrl|undefined|NaN/,

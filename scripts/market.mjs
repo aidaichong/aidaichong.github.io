@@ -16,11 +16,11 @@ export const modes = {
   account_password: '需账号密码',
   unknown: '商家未说明',
 };
-export const beijing = (iso) =>
-  new Date(Date.parse(iso) + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ');
+export const beijing = (iso) => new Date(Date.parse(iso) + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ');
 export const dayOf = (iso) => beijing(iso).slice(0, 10);
 export const keyOf = (plan) => `${plan.productKey}/${plan.planKey}`;
-export const idOf = (plan) => `/${keyOf(plan)}/`;
+export const idOf = (plan) =>
+  keyOf(plan) === 'gemini/web-v1-ai-ultra-100' ? '/gemini/ai-ultra-100/' : `/${keyOf(plan)}/`;
 export const quoteUrl = (plan) =>
   `${hvoy}/official-plans/${plan.productKey}/recharge/?plan=${plan.planId}&form=recharge`;
 
@@ -114,7 +114,10 @@ export function updateHistory(market, previous = []) {
   const today = dayOf(market.generatedAt);
   let lastDay = '';
   for (const point of previous) {
-    shape(point, ['generatedAt', 'medians']);
+    shape(
+      point,
+      Object.hasOwn(point, 'official') ? ['generatedAt', 'medians', 'official'] : ['generatedAt', 'medians'],
+    );
     assert.equal(new Date(point.generatedAt).toISOString(), point.generatedAt);
     const date = dayOf(point.generatedAt);
     assert(date > lastDay && point.generatedAt <= market.generatedAt, '历史记录乱序或快照时间倒退');
@@ -122,6 +125,26 @@ export function updateHistory(market, previous = []) {
     assert(point.medians && Object.keys(point.medians).length > 0);
     for (const [key, value] of Object.entries(point.medians)) {
       assert(/^(chatgpt|claude|gemini|grok-x)\/[a-z0-9][a-z0-9-]{0,79}$/.test(key) && validPrice(value));
+    }
+    if (Object.hasOwn(point, 'official')) {
+      assert(point.official && typeof point.official === 'object' && !Array.isArray(point.official));
+      for (const [key, ref] of Object.entries(point.official)) {
+        assert(Object.hasOwn(point.medians, key));
+        shape(ref, ['us', 'floor', 'code', 'date']);
+        assert(validPrice(ref.us));
+        if (ref.floor === null) assert(ref.code === null && ref.date === null);
+        else {
+          assert(
+            validPrice(ref.floor) && ref.floor <= ref.us && typeof ref.code === 'string' && /^[A-Z]{2}$/.test(ref.code),
+          );
+          assert(
+            typeof ref.date === 'string' &&
+              /^\d{4}-\d\d-\d\d$/.test(ref.date) &&
+              dayOf(ref.date) === ref.date &&
+              ref.date <= date,
+          );
+        }
+      }
     }
   }
   const medians = Object.fromEntries(listPlans(market).map((plan) => [keyOf(plan), plan.medianCny]));

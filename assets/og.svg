@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">AI 代充比价</title>
+  <desc id="desc">比较 ChatGPT、Gemini、Claude 和 Grok 的本人账号月付行情与官方价格</desc>
+  <rect width="1200" height="630" fill="#f4f6fb"/>
+  <rect x="40" y="40" width="1120" height="550" rx="36" fill="#fff" stroke="#e3e7f1" stroke-width="2"/>
+  <g transform="translate(104 106) scale(2.4)">
+    <rect width="40" height="40" rx="12" fill="#5749e8"/>
+    <path d="M10 28 19 10a2 2 0 0 1 3.6 0l8 17.5M9 22h14" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="30" cy="10" r="3.2" fill="#92f4d0"/>
+  </g>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#181f38">
+    <text x="230" y="167" font-size="38" font-weight="650">AI 代充比价</text>
+    <text x="100" y="333" font-size="80" font-weight="750">会员月付，怎么选？</text>
+    <text x="106" y="412" font-size="38" fill="#586580">对比本人账号代充行情与官方价格</text>
+    <path d="M106 467H1094" stroke="#e3e7f1" stroke-width="2"/>
+    <text x="106" y="533" font-size="32" fill="#5147cf" font-weight="600">ChatGPT　·　Gemini　·　Claude　·　Grok</text>
+  </g>
+</svg>

@@ -23,6 +23,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      discovery: ${{ steps.site.outputs.discovery }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +43,16 @@ jobs:
           else
             npm run sync
           fi
-      - run: npm run build -- --synced
+      - name: Build site and compare with published pages
+        id: site
+        env:
+          BING_SITE_AUTH: ${{ vars.BING_SITE_AUTH }}
+          DISCOVERY_LIVE: '1'
+        run: |
+          npm run build -- --synced
+          if grep -q $'\t1$' dist/indexnow-state.txt; then
+            printf 'discovery=%s\n' "$(sha256sum dist/indexnow-state.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -57,3 +68,21 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+  notify:
+    needs: [build, deploy]
+    if: success() && needs.deploy.result == 'success' && vars.INDEXNOW_ENABLED == 'true' && needs.build.outputs.discovery != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Notify IndexNow about published changes
+        env:
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+          INDEXNOW_EXPECTED: ${{ needs.build.outputs.discovery }}
+        run: node scripts/notify.mjs

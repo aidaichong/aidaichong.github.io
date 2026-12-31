@@ -1,0 +1,320 @@
+.decision-summary,
+.decision-faq,
+.decision-tables,
+.checker {
+  overflow-wrap: anywhere;
+}
+.decision-summary {
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.decision-summary > p:first-child {
+  font-size: 16px;
+  font-weight: 550;
+}
+.price-keys {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 18px 0 12px;
+}
+.price-keys > div {
+  padding-inline: 20px;
+  border-left: 1px solid var(--border);
+}
+.price-keys > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.price-keys > div:last-child {
+  padding-right: 0;
+}
+.price-keys dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.price-keys dd {
+  margin: 3px 0 0;
+  font-size: 25px;
+  font-weight: 650;
+  font-variant-numeric: proportional-nums;
+}
+.price-keys dd:last-child {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sub);
+}
+.price-keys i,
+.pin i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--sub);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.floor-pin i {
+  transform: rotate(45deg);
+}
+.median-pin i {
+  background: var(--plot);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.price-ruler {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--sub);
+  margin: 0 0 6px;
+}
+.price-track {
+  flex: 1;
+  height: 68px;
+  position: relative;
+}
+.price-track::before,
+.price-band {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--border);
+}
+.price-band {
+  height: 6px;
+  margin-top: -3px;
+  background: var(--plot);
+  border-radius: 4px;
+}
+.pin {
+  position: absolute;
+  left: var(--x);
+  margin-left: -12px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  z-index: 1;
+}
+.pin.us-pin {
+  top: auto;
+  bottom: 0;
+}
+.pin.median-pin {
+  top: 22px;
+}
+.pin:not(.median-pin)::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 1px;
+  height: 13px;
+  transform: translateY(-4px);
+  background: var(--sub);
+}
+.pin.us-pin::before {
+  top: 0;
+  transform: translateY(-9px);
+}
+.pin span {
+  display: none;
+  position: absolute;
+  left: 12px;
+  transform: translateX(calc(-1 * var(--x)));
+  bottom: 100%;
+  width: max-content;
+  max-width: min(280px, 49vw);
+  background: var(--fg);
+  color: var(--panel);
+  padding: 6px 10px;
+  border-radius: 7px;
+  pointer-events: none;
+}
+.pin:is(:hover, :focus),
+.price-track:has(.price-band:hover) .median-pin {
+  z-index: 2;
+}
+.pin:is(:hover, :focus) span,
+.price-track:has(.price-band:hover) .median-pin span {
+  display: block;
+}
+.checker select {
+  padding: 0 9px;
+  border-radius: 9px;
+  height: 38px;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  background: var(--field);
+  font: inherit;
+  width: 138px;
+}
+.checker input {
+  min-width: 0;
+  outline: none;
+}
+.checker .input:focus-within {
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.checker output:not(:empty) {
+  color: var(--fg);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+.checker output strong {
+  display: block;
+  color: var(--orange);
+}
+.decision-tables {
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+}
+.decision-tables table {
+  white-space: normal;
+}
+.decision-tables :is(th, td) {
+  padding-block: 8px;
+}
+.decision-tables small {
+  display: block;
+  margin-top: 2px;
+}
+.decision-methods th:first-child {
+  width: 41%;
+}
+.decision-tables .sub,
+.decision-tables details {
+  margin: 12px 16px;
+}
+.decision-tables details {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  font-size: 13px;
+}
+.decision-tables details p {
+  color: var(--sub);
+  margin: 7px 0;
+}
+.decision-tables details a,
+.decision-summary a {
+  color: var(--focus);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1120px) {
+  .decision-tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .decision-summary {
+    padding: 17px;
+  }
+  .decision-summary > p:first-child {
+    font-size: 14px;
+  }
+  .price-keys {
+    display: block;
+    margin: 12px 0 0;
+  }
+  .price-keys > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border: 0;
+    border-top: 1px solid var(--border);
+    padding: 8px 0;
+  }
+  .price-keys dd {
+    font-size: 19px;
+    margin: 0;
+  }
+  .price-keys dd:last-child {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+  .price-ruler {
+    gap: 15px;
+    font-size: 11px;
+  }
+  .checker form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .checker select {
+    width: 100%;
+    min-width: 0;
+  }
+  .decision-methods small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 560px) {
+  .decision-regions thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .decision-regions :is(table, tbody) {
+    display: block;
+  }
+  .decision-regions tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    height: auto;
+    padding: 10px 12px 12px;
+    gap: 6px 2px;
+    text-align: left;
+  }
+  .decision-regions tbody tr > * {
+    padding: 0;
+  }
+  .decision-regions tbody th {
+    grid-column: 1 / 4;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .decision-regions tbody td:last-child {
+    grid-row: 1;
+    grid-column: 4;
+    text-align: right;
+    color: var(--sub);
+  }
+  .decision-regions td:not(:last-child)::before {
+    display: block;
+    content: attr(data-label);
+    color: var(--sub);
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .decision-regions small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  .checker form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .checker .input {
+    grid-column: 1 / -1;
+  }
+  .decision-methods th:first-child {
+    width: 34%;
+  }
+}
+@media (forced-colors: active), print {
+  .price-keys i,
+  .pin i,
+  .price-band,
+  .price-track::before,
+  .pin:not(.median-pin)::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,173 @@
+.xp-related {
+  margin-top: 18px;
+}
+.xp-related > a {
+  color: var(--focus);
+}
+.explore,
+.xp-related,
+.xp-reading {
+  overflow-wrap: anywhere;
+}
+.explore {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.explore > .heading,
+.explore .article + .article {
+  margin: 0;
+}
+.explore .prose {
+  width: 100%;
+  justify-self: center;
+}
+.explore > .prose + .xp-links {
+  justify-content: center;
+}
+.explore small,
+.xp-choice span {
+  display: block;
+  margin-top: 3px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.explore a,
+.xp-switch summary {
+  color: var(--focus);
+}
+.explore a:not(.xp-choice):hover,
+.xp-choice:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.xp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.xp-links a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.xp-links a[aria-current],
+.xp-links a:hover {
+  background: var(--active);
+}
+.xp-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.xp-switch .xp-options,
+.article .xp-options {
+  margin-top: 12px;
+  gap: 10px;
+}
+.xp-choice {
+  display: block;
+  padding: 14px 16px;
+  background: var(--field);
+  border-radius: 9px;
+}
+.xp-choice strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+.xp-choice:hover,
+.xp-choice:focus-visible {
+  background: var(--hover);
+}
+.xp-choice:hover strong {
+  color: var(--focus);
+}
+.xp-reading h2 {
+  margin-top: 0;
+}
+.xp-reading .xp-choice {
+  margin-top: 12px;
+}
+.xp-label {
+  padding: 16px 18px;
+}
+.xp-table {
+  table-layout: fixed;
+  white-space: normal;
+}
+.xp-table tr > :first-child {
+  width: 30%;
+}
+.xp-table :is(th, td) {
+  padding-block: 10px;
+}
+.xp-table thead th {
+  font-size: 13px;
+}
+.xp-table strong,
+.xp-row strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+.xp-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 22px;
+}
+.xp-row h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.xp-row p {
+  margin-top: 5px;
+}
+@media (max-width: 920px) {
+  .xp-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+  }
+  .xp-row > :first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+  .xp-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .explore,
+  .xp-row {
+    gap: 12px;
+  }
+  .xp-table,
+  .xp-table thead th,
+  .xp-row,
+  .xp-links a {
+    font-size: 12px;
+  }
+  .xp-row h2,
+  .xp-label,
+  .xp-table strong,
+  .xp-row strong {
+    font-size: 14px;
+  }
+  .xp-table :is(th, td) {
+    padding-inline: 5px;
+  }
+  .xp-table tr > :first-child {
+    padding-left: 12px;
+  }
+  .xp-table tr > :last-child {
+    padding-right: 12px;
+  }
+  .xp-links a {
+    padding-inline: 9px;
+  }
+}

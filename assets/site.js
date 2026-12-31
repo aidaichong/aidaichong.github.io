@@ -76,17 +76,38 @@ for (const table of document.querySelectorAll('.prices')) {
     body.append(...rows);
   });
 }
-const form = document.querySelector('.checker form');
-form?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const price = form.querySelector('input').valueAsNumber;
-  const low = Number(form.dataset.low),
-    high = Number(form.dataset.high);
-  const verdict =
-    price < low
-      ? '低于常见区间，请核实订阅期限和开通方式'
-      : price > high
-        ? '高于常见区间，可比较相同地区和服务条件的其他报价'
-        : '在常见区间内，仍需核实交付条件';
-  document.querySelector('.checker output').textContent = `¥${price.toFixed(2)} ${verdict}。`;
-});
+
+for (const plot of document.querySelectorAll('.plot')) {
+  const points = [...plot.querySelectorAll('circle')];
+  const cursor = plot.querySelector('line');
+  const tip = plot.nextElementSibling;
+  let index = points.length - 1;
+  function show(i) {
+    index = Math.max(0, Math.min(points.length - 1, i));
+    const x = points[index].cx.baseVal.value;
+    cursor.setAttribute('visibility', 'visible');
+    cursor.setAttribute('x1', x);
+    cursor.setAttribute('x2', x);
+    tip.style.setProperty('--x', `${(100 * x) / plot.viewBox.baseVal.width}%`);
+    tip.textContent = points[index].textContent;
+  }
+  function hide() {
+    cursor.setAttribute('visibility', 'hidden');
+    tip.textContent = '';
+  }
+  plot.addEventListener('pointermove', (e) => {
+    const bounds = plot.getBoundingClientRect();
+    const x = ((e.clientX - bounds.left) * plot.viewBox.baseVal.width) / bounds.width;
+    const distance = (point) => Math.abs(point.cx.baseVal.value - x);
+    show(points.reduce((nearest, point, i) => (distance(point) < distance(points[nearest]) ? i : nearest), 0));
+  });
+  plot.addEventListener('focus', () => show(index));
+  plot.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(index + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  plot.addEventListener('pointerleave', hide);
+  plot.addEventListener('blur', hide);
+}

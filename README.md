@@ -26,4 +26,17 @@ python3 -I -m http.server 8088 --bind 127.0.0.1 --directory dist
 - `npm run sync` 从 `https://www.hvoyai.com/api/exports/v1/recharge-market` 读取 v1 JSON，Bearer 只发给该固定 HTTPS 地址，禁止重定向。该请求只下载预生成的文件，不会触发抓价、记录点击、写数据库或发起交易。若线上域名变更，先确认目标主机、证书和鉴权策略，再改 `scripts/market.mjs`，不要开启自动跟随重定向。
 - `npm run build -- --synced` 必须读取同步成功的 `.preview/input.json`。线上在干净的工作区顺序运行两步。密钥仅注入同步步骤。接口失败、必需产品缺失、额外字段、无效价格分布、时间倒退、过期超过 8 小时或历史无法读取时停止发布，保留已上线的版本。
 - 本人账号单月代充，排除成品号。每个分组内部按商家取最低月价，再计算分位数；商家数不可跨组相加。金额为人民币，和美区对比使用中位价，绝非支付或成交数据。点击“看报价”在主站打开所选套餐的本人账号商品列表，不直连商家。
-- 历史数据只包含日期时间和各产品套餐的中位价。每次读取已部署的 `/history.json`，按北京时间同日替换，保留近 90 个自然日；无数据的日期不补零。首页 14 天走势至少需两个日期，否则展示常见区间。静态站是历史的持久副本，迁移域名或清空 Pages 前应备份此文件。
+- 每次读取已部署的 `/history.json`，按北京时间同日替换，保留近 90 个自然日；无数据的日期不补零。首页 14 天走势至少需两个日期，否则展示常见区间。静态站是历史的持久副本，迁移域名或清空 Pages 前应备份此文件。
+- V3 在 `medians` 旁新增可选 `official`，以原始 `productKey/planKey` 为键，仅保存当日采用的美区参考价 `us`、已收录最低标价 `floor`、地区 `code` 和来源日期 `date`。无多地区数据时后三项为 `null`。旧数据不回填。旧版严格校验不识别新字段，回滚 UI 时须保留新版历史读取逻辑。
+
+## 官方标价与静态页面
+
+`npm run build -- --synced` 在不带导出密钥的构建步骤中读取 AIPlanMap 公开人民币目录 `https://aiplanmap.github.io/assets/catalog.js`。只对明确的月付套餐映射解析 JSON，不执行远端代码。核对套餐 ID、品牌、页面路径、标价和汇率日期，每个地区取较低渠道；不从另一套美元目录推算人民币。请求失败、日期过旧或某档数据不合要求时，该档只用原有美区参考，缺失时不计算差价。无网络的 `npm run build` 走相同的降级路径。
+
+详情页、套餐对比、分地区报价、购买条件和问答均是可直接访问的静态 HTML。用户输入的价格、选择的地区都只在浏览器内计算。商家报价出站链接携带固定来源 `utm_source=aidaichong.github.io&utm_medium=referral`，不携带查价内容。Gemini Ultra 100 的规范路径为 `/gemini/ai-ultra-100/`，旧链接静态跳转，历史记录键不变。
+
+## Bing 与发布配置
+
+- 可选 GitHub Actions 仓库变量 `BING_SITE_AUTH`：仅填本站 Bing Webmaster Tools 提供的 32 位十六进制验证值。发布后在 Bing 完成验证，并提交 `https://aidaichong.github.io/sitemap.xml`。不需要在仓库中存账户凭据。
+- `indexnow-state.txt` 记录公开页面指纹和最近实质变更日。初次发布建立基线；前版不可读取时不批量通知。`lastmod` 按页面维护，导航、搜索结果、通用时间戳与样式变动不触发整站刷新。
+- 可选仓库变量 `INDEXNOW_ENABLED=true`：仅在成功部署且线上指纹、公开验证文件都匹配后，向 IndexNow 提交本次新增或变动的规范 URL。不开启时不会提交。通知失败不影响已部署页面，提交不保证收录。
