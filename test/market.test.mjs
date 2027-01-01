@@ -128,6 +128,8 @@ test('every page, asset and deep link resolves; only daily aggregate history is 
   const legacy = 'gemini/web-v1-ai-ultra-100/index.html';
   const redirect = await readFile(join(out, legacy), 'utf8');
   assert.match(redirect, /http-equiv="refresh" content="0;url=\/gemini\/ai-ultra-100\/"/);
+  const analytics = 'https://hm.baidu.com/hm.js?4e5ec7fe4eede5a8e274d399cb034a1a';
+  assert(!redirect.includes(analytics));
   const pages = files.filter((f) => f.endsWith('.html') && f !== legacy);
   assert.equal(pages.length, n);
   const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
@@ -137,6 +139,8 @@ test('every page, asset and deep link resolves; only daily aggregate history is 
     const path = '/' + file.replace(/index\.html$/, '');
     const html = await readFile(join(out, file), 'utf8');
     assert(html.includes(`rel="canonical" href="${origin}${path}"`));
+    assert.equal(html.split(analytics).length - 1, 1, path);
+    assert(html.includes(`location.origin === '${origin}'`));
     assert(sitemap.includes(`<loc>${origin}${path}</loc>`));
     assert.equal(html.match(/<h1[ >]/g)?.length, 1);
     const title = html.match(/<title>([^<]+)<\/title>/)[1];

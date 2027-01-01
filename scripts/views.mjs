@@ -65,6 +65,15 @@ export function layout(path, title, description, content, market, plans = listPl
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin}${path}">
 ${seoHead({ path, title, description, market, plans: seoPlans })}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<script>
+if (location.origin === '${origin}') {
+  window._hmt = window._hmt || [];
+  const hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?4e5ec7fe4eede5a8e274d399cb034a1a';
+  document.head.appendChild(hm);
+}
+</script>
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 ${isPlan ? '<link rel="stylesheet" href="/assets/decision.css"><script src="/assets/decision.js" defer></script>' : ''}
 ${content.includes('id="offers"') || content.includes('class="offer-low"') ? '<link rel="stylesheet" href="/assets/offers.css"><script type="module" src="/assets/offers.js"></script>' : ''}
