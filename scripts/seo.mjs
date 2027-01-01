@@ -104,7 +104,7 @@ function fingerprint(html) {
   const content = [title, description, body]
     .join('\n')
     .replace(/<dialog\b[^>]*>.*?<\/dialog>|<p\b[^>]*\bid="stale"[^>]*>.*?<\/p>/gs, '')
-    .replace(/\s(?:class|style|data-theme)="[^"]*"/g, '')
+    .replace(/\s(?:class|style|data-theme|data-expiry)="[^"]*"/g, '')
     .replace(/\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?Z?)?/g, '')
     .replace(/(官方标?价快照[：· ]+)\d{4}-\d\d-\d\d/g, '$1')
     .replace(/\d{4}-\d\d-\d\d(?= (?:代充)?行情)/g, '')

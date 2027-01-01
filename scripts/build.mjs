@@ -5,6 +5,7 @@ import { dayOf, idOf, keyOf, listPlans, origin, products, updateHistory, validat
 import { article, detail, historyPage, home, layout, productPage } from './views.mjs';
 
 import { displayName, loadOfficial } from './official.mjs';
+import { offersFor } from './offers.mjs';
 import { explorePages, guideLinks } from './explore.mjs';
 import { writeDiscovery } from './seo.mjs';
 
@@ -44,6 +45,10 @@ const methodology = [
     '同一组内先取每家商家的最低月价，然后从低到高排列。最低价是其中最小值；中位价是第 50 百分位，常见区间是第 25 至第 75 百分位。按 (商家数 − 1) × 分位数定位，落在两项之间时线性插值。短线上的点是中位价。商家较少时区间可能很窄。',
   ],
   [
+    '最低月价和到手价为什么不同？',
+    '最低月价取自整体行情。到手价只比较支持单件购买、已核验有货且能确认手续费的商品，按核价时的支付渠道计算。商品样本更少，不替代行情和历史中位价。库存核验满 6 小时只显示有货记录，满 12 小时不计入有货或比价，满 24 小时移除。核价满 24 小时也不再计入到手价。下单前请复核库存和结算金额。',
+  ],
+  [
     '比美区低多少？',
     '差额比例 =（商家中位价 ÷ 同档美区官方月价 − 1）× 100%。美区价为可用官方渠道的最低月价折算值，不是所有地区的结算价。无可比官方价时不计算。',
   ],
@@ -67,9 +72,11 @@ const methodology = [
 
 export async function build(input, out, catalog = new Map()) {
   const market = validateMarket(input.market);
+  const now = Date.now();
   const plans = listPlans(market).map((p) => {
     const official = catalog.get(keyOf(p));
-    return { ...p, official, usPriceCny: official?.us.priceCny ?? p.usPriceCny };
+    const offers = offersFor(input.offers, p, now);
+    return { ...p, official, offers, usPriceCny: official?.us.priceCny ?? p.usPriceCny };
   });
   const history = updateHistory(market, input.history);
   history.at(-1).official = Object.fromEntries(
@@ -140,6 +147,8 @@ export async function build(input, out, catalog = new Map()) {
     'explore.css',
     'decision.css',
     'decision.js',
+    'offers.css',
+    'offers.js',
     ...Object.keys(products).map((key) => `${key}.svg`),
   ]) {
     await copyFile(`assets/${name}`, join(out, 'assets', name));

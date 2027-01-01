@@ -168,10 +168,10 @@ function methods(plan) {
     <tbody>${plan.fulfillments.toSorted(byVendors).map(row).join('')}</tbody></table></section>`;
 }
 
-export function decision(plan) {
+export function decision(plan, offers = '') {
   const refs = references(plan);
   const groups = plan.regions.toSorted(byVendors);
-  return `${summary(plan, refs)}${checker(plan, refs, groups)}
+  return `${summary(plan, refs)}${checker(plan, refs, groups)}${offers}
     <div class="split decision-tables">${regionTable(plan, refs, groups)}${methods(plan)}</div>
     <p class="footnote">每组按商家最低月报价统计，同一商家可出现在多个分组中。常见区间为中间 50%（P25–P75），样本少时参考有限。报价不等于成交价。不要向第三方发送密码、验证码或登录凭证。</p>`;
 }

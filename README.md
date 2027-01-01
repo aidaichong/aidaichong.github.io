@@ -29,6 +29,10 @@ python3 -I -m http.server 8088 --bind 127.0.0.1 --directory dist
 - 每次读取已部署的 `/history.json`，按北京时间同日替换，保留近 90 个自然日；无数据的日期不补零。首页 14 天走势至少需两个日期，否则展示常见区间。静态站是历史的持久副本，迁移域名或清空 Pages 前应备份此文件。
 - V3 在 `medians` 旁新增可选 `official`，以原始 `productKey/planKey` 为键，仅保存当日采用的美区参考价 `us`、已收录最低标价 `floor`、地区 `code` 和来源日期 `date`。无多地区数据时后三项为 `null`。旧数据不回填。旧版严格校验不识别新字段，回滚 UI 时须保留新版历史读取逻辑。
 
+## 可选商品明细
+
+在本仓库 Settings → Secrets and variables → Actions → Repository secrets 增加独立的 `RECHARGE_OFFERS_API_KEY`（不含 `Bearer ` 前缀），然后在 main 手动运行日常刷新，不勾选 `first`。只有同步步骤接收密钥。未配置、鉴权失败、快照过期或校验失败时仅发布聚合行情，不沿用上次商品。详情页按套餐展示匿名商品，首页的到手价不替换行情最低月价，明细不进入历史记录。
+
 ## 官方标价与静态页面
 
 `npm run build -- --synced` 在不带导出密钥的构建步骤中读取 AIPlanMap 公开人民币目录 `https://aiplanmap.github.io/assets/catalog.js`。只对明确的月付套餐映射解析 JSON，不执行远端代码。核对套餐 ID、品牌、页面路径、标价和汇率日期，每个地区取较低渠道；不从另一套美元目录推算人民币。请求失败、日期过旧或某档数据不合要求时，该档只用原有美区参考，缺失时不计算差价。无网络的 `npm run build` 走相同的降级路径。

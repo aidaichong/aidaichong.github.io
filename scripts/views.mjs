@@ -1,6 +1,7 @@
 import { products, hvoy, origin, idOf, keyOf, quoteUrl, dayOf, beijing, listPlans } from './market.mjs';
 
 import { decision, planFaq } from './decision.mjs';
+import { floorLink, offerPanel } from '../assets/offers.js';
 import { displayName } from './official.mjs';
 import { relatedComparisons } from './explore.mjs';
 import { seoHead } from './seo.mjs';
@@ -66,6 +67,7 @@ ${seoHead({ path, title, description, market, plans: seoPlans })}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 ${isPlan ? '<link rel="stylesheet" href="/assets/decision.css"><script src="/assets/decision.js" defer></script>' : ''}
+${content.includes('id="offers"') || content.includes('class="offer-low"') ? '<link rel="stylesheet" href="/assets/offers.css"><script type="module" src="/assets/offers.js"></script>' : ''}
 ${isPlan || ['/guides/', '/compare/', '/regions/'].some((prefix) => path.startsWith(prefix)) || path.endsWith('/cheapest/') ? '<link rel="stylesheet" href="/assets/explore.css">' : ''}</head>
 <body><header><div class="wrap header">${brand}<span class="stamp"><i></i><span>${market.vendorCount} 家商家 · </span><time datetime="${market.generatedAt}" title="北京时间 ${beijing(market.generatedAt)}">${beijing(market.generatedAt).slice(5)} 更新</time></span>
 <button id="search" aria-label="搜索套餐" aria-haspopup="dialog">${icon('search')}<span>搜索套餐</span><kbd>⌘ K</kbd></button><button id="theme" type="button" aria-label="切换深浅主题">${icon('moon')}${icon('sun')}</button></div>
@@ -129,7 +131,7 @@ function row(plan, history) {
   const showTrend = recent.filter((d) => d.medians[keyOf(plan)]).length > 1;
   return `<tr data-min="${plan.minCny}" data-median="${plan.medianCny}" data-vendors="${plan.vendorCount}" data-diff="${premium(plan) ?? ''}">
   <th scope="row"><a class="plan" href="${idOf(plan)}">${escape(plan.planName)}<small>${plan.vendorCount} 家 · 中位 ${money(plan.medianCny)} · ${Math.abs(premium(plan) ?? 0) >= 0.05 ? '较美区' : ''}${difference(plan)}</small>${floor ? `<small>官方低价 · ${escape(floor.name)} ${money(floor.priceCny)}</small>` : ''}</a></th>
-  <td class="minimum">${money(plan.minCny)}</td><td>${money(plan.medianCny)}</td><td class="reference">${money(plan.usPriceCny)}${low}</td><td class="reference">${difference(plan)}${vsLow}</td>
+  <td class="minimum">${money(plan.minCny)}${floorLink(plan.offers, idOf(plan))}</td><td>${money(plan.medianCny)}</td><td class="reference">${money(plan.usPriceCny)}${low}</td><td class="reference">${difference(plan)}${vsLow}</td>
   <td class="interval">${showTrend ? trend(plan, recent, true) : range(plan)}</td><td>${plan.vendorCount}<span class="sub"> / ${plan.offerCount}</span></td><td>${source(plan)}</td></tr>`;
 }
 function table(plans, history, category = false) {
@@ -236,7 +238,7 @@ function trend(plan, history, compact = false) {
 export function detail(market, plan, history, plans) {
   const title = escape(displayName(plan));
   return `${back(`/${plan.productKey}/`, `${products[plan.productKey].name} 全部套餐`)}<div class="heading"><div><h1 class="line">${logo(plan.productKey)}${title} 代充价格</h1><p>${plan.vendorCount} 家商家 · ${plan.offerCount} 条月付报价 · ${beijing(market.generatedAt)} 更新</p></div>${source(plan, '查看商家报价')}</div>
-  ${decision(plan)}
+  ${decision(plan, offerPanel(plan.offers, source(plan, '到主站核对本套餐')))}
   <section class="panel article"><h2>${icon('chart')} 近 90 天代充中位价</h2>${trend(plan, history)}</section>
   ${relatedComparisons(plan, plans)}${planFaq(plan)}${directory()}`;
 }
