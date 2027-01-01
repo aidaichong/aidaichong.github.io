@@ -35,8 +35,8 @@ jobs:
       - run: npm test
       - name: Fetch read-only snapshot
         env:
-          RECHARGE_MARKET_API_KEY: ${{ secrets.RECHARGE_MARKET_API_KEY }}
-          RECHARGE_OFFERS_API_KEY: ${{ secrets.RECHARGE_OFFERS_API_KEY }}
+          # The existing market secret is the same export key under its previous name.
+          EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY || secrets.RECHARGE_MARKET_API_KEY }}
           FIRST: ${{ inputs.first || (github.event_name == 'push' && github.event.created) }}
         run: |
           if [ "$FIRST" = true ]; then

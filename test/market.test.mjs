@@ -67,32 +67,46 @@ test('keep one sample per Beijing day, never backfill gaps, reject rollbacks and
   assert.match(home(market, plans, updateHistory(market, past)), /-50\.0%/);
 });
 
-test('only fixed export endpoint receives credentials; first flag does not discard valid history', async () => {
+test('only the two fixed export endpoints receive the same key; first does not discard valid history', async () => {
   const calls = [];
-  const read = async (url, headers) => {
-    calls.push([url, headers]);
-    return url.startsWith(origin) ? updateHistory(shifted(-day)) : market;
+  const request = async (url, { headers, redirect }) => {
+    calls.push([url, headers, redirect]);
+    if (url.endsWith('/recharge-offers')) return new Response(null, { status: 503 });
+    return Response.json(url.startsWith(origin) ? updateHistory(shifted(-day)) : market);
   };
-  const input = await sync({ token: 'test-token', first: true, now: at, read });
+  const input = await sync({ token: 'test-token', first: true, now: at, request });
   assert.equal(input.history.length, 2);
+  const auth = { Authorization: 'Bearer test-token', Accept: 'application/json' };
   assert.deepEqual(calls, [
-    ['https://www.hvoyai.com/api/exports/v1/recharge-market', { Authorization: 'Bearer test-token' }],
-    [`${origin}/history.json`, { 'Cache-Control': 'no-cache' }],
+    ['https://www.hvoyai.com/api/exports/v1/recharge-market', auth, 'error'],
+    [`${origin}/history.json`, { 'Cache-Control': 'no-cache' }, 'error'],
+    ['https://www.hvoyai.com/api/exports/v1/recharge-offers', auth, 'error'],
   ]);
 });
 
 test('missing credential, old snapshot, malformed history and HTTP failures stop publication', async () => {
-  const options = { token: 'testing', now: at, read: async (url) => (url.startsWith(origin) ? null : market) };
+  const options = {
+    token: 'testing',
+    now: at,
+    request: async (url) =>
+      url.endsWith('/recharge-market') ? Response.json(market) : new Response(null, { status: 404 }),
+  };
   assert.equal((await sync({ ...options, first: true })).history.length, 1);
   await assert.rejects(sync(options));
-  await assert.rejects(sync({ ...options, token: '' }));
+  for (const token of [undefined, '', ' ', 'a,b', 'key\n']) {
+    await assert.rejects(sync({ ...options, token }), /EXPORT_DATA_API_KEY/);
+  }
+  await assert.rejects(
+    sync({ ...options, request: async () => Response.json({ ...market, planName: options.token }) }),
+    /recharge-market 同步失败/,
+  );
   await assert.rejects(sync({ ...options, now: at + day, first: true }));
   await assert.rejects(sync({ ...options, now: at - day, first: true }));
   await assert.rejects(
     sync({
       ...options,
       first: true,
-      read: async () => {
+      request: async () => {
         throw new Error('network failure');
       },
     }),

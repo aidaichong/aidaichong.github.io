@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { build } from '../scripts/build.mjs';
 import { keyOf, listPlans } from '../scripts/market.mjs';
-import { parseOffers, offersFor, loadOffers } from '../scripts/offers.mjs';
+import { parseOffers, offersFor } from '../scripts/offers.mjs';
+import { sync } from '../scripts/sync.mjs';
 import { floorLink, offerPanel, selectOffers } from '../assets/offers.js';
 
 const market = JSON.parse(await readFile('data/market.json', 'utf8'));
@@ -69,28 +70,24 @@ const snapshot = (items) => offersFor(parseOffers(sample(items), market, now), p
 const group = (data) =>
   data.products.find((p) => p.productKey === plan.productKey).plans.find((p) => p.planKey === plan.planKey);
 
-test('use only the independent secret on the fixed endpoint; redact failures and reject reflected keys', async (t) => {
+test('one export key loads both snapshots; offer failures are redacted and preserve the market', async (t) => {
   const token = 'synthetic-token';
-  const env = { RECHARGE_OFFERS_API_KEY: token };
   const warn = t.mock.method(console, 'warn', () => {});
   const response = (body, status = 200, type = 'application/json; charset=utf-8') =>
     new Response(body, { status, headers: { 'content-type': type } });
-  const read = t.mock.fn(async (url, opts) => {
-    assert.equal(url, 'https://www.hvoyai.com/api/exports/v1/recharge-offers');
-    assert.equal(opts.redirect, 'error');
-    assert.deepEqual(opts.headers, { Authorization: `Bearer ${token}`, Accept: 'application/json' });
-    return response(JSON.stringify(sample()));
-  });
-  for (const invalid of [
-    {},
-    { RECHARGE_OFFERS_API_KEY: ' ' },
-    { ...env, EXPORT_DATA_API_KEY: token },
-    { ...env, RECHARGE_MARKET_API_KEY: token },
-  ]) {
-    assert.equal(await loadOffers(market, invalid, read), undefined);
-  }
-  assert.equal(read.mock.callCount(), 0);
-  assert.ok(await loadOffers(market, env, read));
+  const run = (getOffers) =>
+    sync({
+      token,
+      now,
+      first: true,
+      request: async (url) => {
+        if (url.endsWith('/recharge-market')) return Response.json({ ...market, generatedAt: iso(-1) });
+        if (url.endsWith('/history.json')) return new Response(null, { status: 404 });
+        return getOffers();
+      },
+    });
+  const full = await run(() => Response.json(sample()));
+  assert.equal(full.offers.groups[keyOf(plan)].items.length, 1);
   for (const fail of [
     () => response(token, 401),
     () => response('secret-body', 503),
@@ -101,7 +98,10 @@ test('use only the independent secret on the fixed endpoint; redact failures and
       throw Error(token);
     },
   ]) {
-    assert.equal(await loadOffers(market, env, fail), undefined);
+    const fallback = await run(fail);
+    assert.equal(fallback.offers, undefined);
+    assert.deepEqual(fallback.history, full.history);
+    assert.deepEqual(fallback.market, full.market);
   }
   assert.doesNotMatch(JSON.stringify(warn.mock.calls.map((c) => c.arguments)), /synthetic-token|secret-body/);
 });
@@ -214,7 +214,7 @@ test('publish only the display fields, escape labels, preserve market and histor
   assert.match(detail, /&lt;script&gt;bad/);
   assert.doesNotMatch(
     detail,
-    /of_test|vd_test|<script>bad|sample-not-for-output|publicOfferId|publicVendorId|recharge-offers|RECHARGE_OFFERS_API_KEY/,
+    /of_test|vd_test|<script>bad|sample-not-for-output|publicOfferId|publicVendorId|recharge-offers|EXPORT_DATA_API_KEY/,
   );
   assert.match(await html('index.html'), /plus-monthly\/#offers/);
   assert.deepEqual(

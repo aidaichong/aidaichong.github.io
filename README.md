@@ -16,14 +16,14 @@ python3 -I -m http.server 8088 --bind 127.0.0.1 --directory dist
 
 ## 上线顺序
 
-1. 先部署 `ownVerify` 的只读行情导出。接口、数据结构、任务、故障排查见该项目 `docs/export-recharge-market.md`。Web 和任务的 `EXPORT_DATA_DIR` 必须指向相同的非公开目录。给 Web 设置独立的 `RECHARGE_MARKET_API_KEY`，不要使用含有其他数据集权限的总密钥。用 `scripts/run-export-partner-pro-sites-cron.sh recharge-market` 首次生成快照，再配置 `scripts/crontab.example` 中的独立四小时任务。无需数据库迁移。
-2. GitHub 仓库 Settings → Pages → Source 选择 GitHub Actions。Actions Secrets 中设置同名 `RECHARGE_MARKET_API_KEY`。不要将值写入文件、命令行参数、构建变量或日志。
+1. 先部署 `ownVerify` 的只读行情导出。接口、数据结构、任务、故障排查见该项目 `docs/export-recharge-market.md`。Web 和任务的 `EXPORT_DATA_DIR` 必须指向相同的非公开目录。Web 和导出任务共用 `EXPORT_DATA_API_KEY`。用 `scripts/run-export-partner-pro-sites-cron.sh recharge-market` 首次生成快照，再配置 `scripts/crontab.example` 中的独立四小时任务。无需数据库迁移。
+2. GitHub 仓库 Settings → Pages → Source 选择 GitHub Actions。Actions Repository secrets 只需设置 `EXPORT_DATA_API_KEY`，填写纯密钥值，不含变量名、等号或 `Bearer ` 前缀。若尚未迁移，工作流兼容原行情密钥名 `RECHARGE_MARKET_API_KEY`，只向同步步骤传入一个值。不要将值写入仓库、命令行参数、普通变量或日志。
 3. 首次推送创建 `main` 时自动初始化；若首次部署未完成，可在 `main` 手动运行 **Refresh AI membership prices**，勾选 `first`。仅在初始化时且本站 `/history.json` 返回 404 才创建第一条记录；已有历史则继续使用。后续普通推送或定时任务遇到历史缺失将停止，不会发布离线样本。
 4. 后端北京时间 00:32 起每 4 小时生成一次，Actions 在对应小时的 :52 拉取；GitHub 定时触发可能延迟。后续也支持 `main` 推送及手动触发。只部署 `dist/`，不自动提交、不写回 Git 仓库。
 
 ## 数据和发布边界
 
-- `npm run sync` 从 `https://www.hvoyai.com/api/exports/v1/recharge-market` 读取 v1 JSON，Bearer 只发给该固定 HTTPS 地址，禁止重定向。该请求只下载预生成的文件，不会触发抓价、记录点击、写数据库或发起交易。若线上域名变更，先确认目标主机、证书和鉴权策略，再改 `scripts/market.mjs`，不要开启自动跟随重定向。
+- `npm run sync` 从 `https://www.hvoyai.com/api/exports/v1/` 下的 `recharge-market` 和 `recharge-offers` 读取 JSON。Bearer 只发给这两个固定 HTTPS 地址，禁止重定向。若本地密钥文件使用 `EXPORT_DATA_API_KEY=…` 格式，用 `node --env-file=/path/to/private.env scripts/sync.mjs` 运行，勿将整行作为令牌。该请求只下载预生成的文件，不会触发抓价、记录点击、写数据库或发起交易。若线上域名变更，先确认目标主机、证书和鉴权策略，再改 `scripts/market.mjs`，不要开启自动跟随重定向。
 - `npm run build -- --synced` 必须读取同步成功的 `.preview/input.json`。线上在干净的工作区顺序运行两步。密钥仅注入同步步骤。接口失败、必需产品缺失、额外字段、无效价格分布、时间倒退、过期超过 8 小时或历史无法读取时停止发布，保留已上线的版本。
 - 本人账号单月代充，排除成品号。每个分组内部按商家取最低月价，再计算分位数；商家数不可跨组相加。金额为人民币，和美区对比使用中位价，绝非支付或成交数据。点击“看报价”在主站打开所选套餐的本人账号商品列表，不直连商家。
 - 每次读取已部署的 `/history.json`，按北京时间同日替换，保留近 90 个自然日；无数据的日期不补零。首页 14 天走势至少需两个日期，否则展示常见区间。静态站是历史的持久副本，迁移域名或清空 Pages 前应备份此文件。
@@ -31,7 +31,7 @@ python3 -I -m http.server 8088 --bind 127.0.0.1 --directory dist
 
 ## 可选商品明细
 
-在本仓库 Settings → Secrets and variables → Actions → Repository secrets 增加独立的 `RECHARGE_OFFERS_API_KEY`（不含 `Bearer ` 前缀），然后在 main 手动运行日常刷新，不勾选 `first`。只有同步步骤接收密钥。未配置、鉴权失败、快照过期或校验失败时仅发布聚合行情，不沿用上次商品。详情页按套餐展示匿名商品，首页的到手价不替换行情最低月价，明细不进入历史记录。
+商品明细与行情共用 `EXPORT_DATA_API_KEY`，不需要第二把密钥。若行情正常但商品接口不可用、明细过期或校验失败，仅发布聚合行情，不沿用上次商品。详情页按套餐展示匿名商品，首页的到手价不替换行情最低月价，明细不进入历史记录。
 
 ## 官方标价与静态页面
 

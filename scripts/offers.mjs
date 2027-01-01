@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { hvoy, keyOf, listPlans, modes, products } from './market.mjs';
+import { keyOf, listPlans, modes, products } from './market.mjs';
 
 const hour = 3600_000;
 const fields = `publicOfferId publicVendorId vendorName title regionCode regionName fulfillmentMode deliveryType
@@ -114,40 +114,6 @@ export function parseOffers(data, market, now) {
   }
   assert(data.products.some((p) => p.plans.some((g) => g.offers?.length)));
   return { generatedAt: data.generatedAt, groups };
-}
-
-export async function loadOffers(market, env, request = fetch, clock = Date.now) {
-  const token = env.RECHARGE_OFFERS_API_KEY;
-  if (!token || /\s/.test(token) || [env.RECHARGE_MARKET_API_KEY, env.EXPORT_DATA_API_KEY].includes(token)) {
-    console.warn('未配置独立的商品密钥，仅发布聚合行情');
-    return;
-  }
-  let status;
-  try {
-    const res = await request(`${hvoy}/api/exports/v1/recharge-offers`, {
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
-      redirect: 'error',
-      signal: AbortSignal.timeout(45_000),
-    });
-    status = res.status;
-    assert(status === 200 && /^application\/json(?:;|$)/i.test(res.headers.get('content-type')));
-    const chunks = [];
-    let size = 0;
-    for await (const chunk of res.body) {
-      size += chunk.length;
-      assert(size <= 32 * 1024 * 1024);
-      chunks.push(chunk);
-    }
-    const text = Buffer.concat(chunks).toString('utf8');
-    assert(!text.includes(token));
-    const snapshot = parseOffers(JSON.parse(text), market, clock());
-    assert(!JSON.stringify(snapshot).includes(token));
-    console.log(`商品快照 ${snapshot.generatedAt}，匹配 ${Object.keys(snapshot.groups).length} 档`);
-    return snapshot;
-  } catch {
-    // Neither parser errors nor upstream response bodies belong in Actions logs.
-    console.warn(`商品快照不可用${Number.isInteger(status) ? ` (HTTP ${status})` : ''}，仅发布聚合行情`);
-  }
 }
 
 export function offersFor(snapshot, plan, now) {
